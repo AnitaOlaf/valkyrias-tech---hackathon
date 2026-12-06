@@ -1,9 +1,9 @@
-/* =========================================================
-   VIVA+ · app (HTML, CSS e JS puros)
-   Fluxo: abertura → início → cadastro (8 passos) → boas-vindas →
-          descobrir lugares (swipe) → "O santo bateu!" → conversa →
-          Vamos lá? → trajeto → avaliação
-   Caminho alternativo: "Já tenho conta" → login por SMS
+﻿/* =========================================================
+   VIVA+ Â· app (HTML, CSS e JS puros)
+   Fluxo: abertura â†’ inÃ­cio â†’ cadastro (8 passos) â†’ boas-vindas â†’
+          descobrir lugares (swipe) â†’ "O santo bateu!" â†’ conversa â†’
+          Vamos lÃ¡? â†’ trajeto â†’ avaliaÃ§Ã£o
+   Caminho alternativo: "JÃ¡ tenho conta" â†’ login por SMS
    ========================================================= */
 
 /* ---------- Estado do app ---------- */
@@ -12,7 +12,7 @@ const E = {
   deficiencias: new Set(),
   comorbidades: new Set(),
   raca: null,
-  contato: null,                 // { nome, celular, email } — só existe depois do passo 7
+  contato: null,                 // { nome, celular, email } â€” sÃ³ existe depois do passo 7
   gostos: { idx: 0, hist: [], curtidos: new Set() },
   lugares: { idx: 0, hist: [] },
   conversaIniciada: false,
@@ -33,15 +33,15 @@ let timers = [];
 const agendar = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
 const limparTimers = () => { timers.forEach(clearTimeout); timers.forEach(clearInterval); timers = []; };
 
-/* ---------- Navegação ---------- */
+/* ---------- NavegaÃ§Ã£o ---------- */
 const historico = [];
 let telaAtual = null;
 let baralhoAtual = null;
 
 /**
- * ir("dados")                      → empilha e entra pela direita
+ * ir("dados")                      â†’ empilha e entra pela direita
  * ir("inicio", { efeito: "fade", substituir: true })
- * ir("descobrir", { raiz: true })  → zera o histórico (ex.: depois do login)
+ * ir("descobrir", { raiz: true })  â†’ zera o histÃ³rico (ex.: depois do login)
  */
 function ir(nome, opcoes = {}) {
   const { efeito = "direita", substituir = false, raiz = false } = opcoes;
@@ -59,7 +59,7 @@ function voltar(efeito = "volta") {
 
 function renderizar(nome, efeito) {
   const def = TELAS[nome];
-  if (!def) return console.warn("Tela não encontrada:", nome);
+  if (!def) return console.warn("Tela nÃ£o encontrada:", nome);
   limparTimers();
   baralhoAtual = null;
   window.speechSynthesis?.cancel();
@@ -79,7 +79,7 @@ function renderizar(nome, efeito) {
 
   const anterior = telaAtual;
   telaAtual = el;
-  el.getBoundingClientRect(); // força o navegador a aplicar o estado inicial
+  el.getBoundingClientRect(); // forÃ§a o navegador a aplicar o estado inicial
   requestAnimationFrame(() => {
     el.classList.remove(entra);
     el.classList.add("ativa");
@@ -89,13 +89,13 @@ function renderizar(nome, efeito) {
       setTimeout(() => anterior.remove(), 560);
     }
   });
-  // foco no título para leitores de tela
+  // foco no tÃ­tulo para leitores de tela
   const titulo = $("h1", el);
   if (titulo) { titulo.setAttribute("tabindex", "-1"); setTimeout(() => titulo.focus({ preventScroll: true }), 300); }
 }
 
-/* ---------- Pedaços de interface reutilizáveis ---------- */
-const botaoAjuda = () => `<button class="btn-ajuda" data-ajuda aria-label="Ajuda: números de emergência">${icone("telefone", 22)}Ajuda</button>`;
+/* ---------- PedaÃ§os de interface reutilizÃ¡veis ---------- */
+const botaoAjuda = () => `<button class="btn-ajuda" data-ajuda aria-label="Ajuda: nÃºmeros de emergÃªncia">${icone("telefone", 22)}Ajuda</button>`;
 
 function topo({ voltar = true, passo = null, esquerda = "" } = {}) {
   const prog = passo
@@ -108,7 +108,7 @@ function topo({ voltar = true, passo = null, esquerda = "" } = {}) {
   return `<div class="topo">${esquerda}${btVoltar}${prog}${botaoAjuda()}</div>`;
 }
 
-/* anima a barra de progresso do valor anterior até o atual */
+/* anima a barra de progresso do valor anterior atÃ© o atual */
 function animarProgresso(el) {
   const i = $(".barra > i", el);
   if (i) agendar(() => (i.style.width = i.dataset.largura), 250);
@@ -122,7 +122,7 @@ const mascaraCelular = (v) => {
 };
 const celularValido = (v) => v.replace(/\D/g, "").length >= 10;
 
-/* ---------- Aviso rápido (toast) ---------- */
+/* ---------- Aviso rÃ¡pido (toast) ---------- */
 let toastTimer;
 function aviso(texto, ic = "coracao") {
   const t = $("#toast");
@@ -132,7 +132,7 @@ function aviso(texto, ic = "coracao") {
   toastTimer = setTimeout(() => t.classList.remove("visivel"), 2600);
 }
 
-/* ---------- Painéis (Ajuda, Acessibilidade, Termos) ---------- */
+/* ---------- PainÃ©is (Ajuda, Acessibilidade, Termos) ---------- */
 function abrirPainel(html, montar) {
   const s = $("#sheet");
   $(".sheet__panel", s).innerHTML = html;
@@ -153,8 +153,8 @@ function abrirAjuda() {
   abrirPainel(`
     <h2 id="sheet-title" class="t-l">Precisa de ajuda?</h2>
     <p class="corpo-m sec">${c
-      ? `Toque para ligar. Seu contato de confiança: ${c.nome} · ${c.celular}.`
-      : "Toque para ligar. Quando você indicar um contato de confiança, ele também aparece aqui."}</p>
+      ? `Toque para ligar. Seu contato de confianÃ§a: ${c.nome} Â· ${c.celular}.`
+      : "Toque para ligar. Quando vocÃª indicar um contato de confianÃ§a, ele tambÃ©m aparece aqui."}</p>
     ${c ? `<a class="btn btn--primario" href="${tel(c.celular)}">${icone("telefone")}Ligar para ${c.nome.split(" ")[0]}</a>` : ""}
     ${DADOS.emergencia.map((e) => `<a class="btn btn--emergencia" href="tel:${e.tel}">${e.rotulo}</a>`).join("")}
     <button class="btn btn--secundario" data-close>Fechar</button>`);
@@ -164,11 +164,11 @@ function abrirTermos() {
   abrirPainel(`
     <h2 id="sheet-title" class="t-l">Termos em linguagem simples</h2>
     <ul class="corpo-m" style="padding-left:20px;display:grid;gap:8px">
-      <li>Usamos seu celular só para você entrar no app, sem senha.</li>
-      <li>Suas respostas servem para achar companhias e lugares que combinam com você.</li>
-      <li>Ninguém vê seu endereço, número ou informações de saúde.</li>
+      <li>Usamos seu celular sÃ³ para vocÃª entrar no app, sem senha.</li>
+      <li>Suas respostas servem para achar companhias e lugares que combinam com vocÃª.</li>
+      <li>NinguÃ©m vÃª seu endereÃ§o, nÃºmero ou informaÃ§Ãµes de saÃºde.</li>
       <li>Nunca vendemos seus dados. Seguimos a LGPD.</li>
-      <li>Você pode apagar sua conta quando quiser.</li>
+      <li>VocÃª pode apagar sua conta quando quiser.</li>
     </ul>
     <button class="btn btn--primario" data-close>Entendi</button>`);
 }
@@ -189,7 +189,7 @@ function carregarA11y() {
 
 function abrirA11y() {
   const modos = [
-    ["desligado", "Desligado", "Cores padrão do app"],
+    ["desligado", "Desligado", "Cores padrÃ£o do app"],
     ["protanopia", "Protanopia", "Dificuldade com o vermelho"],
     ["deuteranopia", "Deuteranopia", "Dificuldade com o verde"],
     ["tritanopia", "Tritanopia", "Dificuldade com o azul"],
@@ -224,10 +224,10 @@ function abrirA11y() {
     });
 }
 
-/* Ouvir a tela: lê o conteúdo principal da tela atual em voz alta */
+/* Ouvir a tela: lÃª o conteÃºdo principal da tela atual em voz alta */
 function ouvirTela() {
   const s = window.speechSynthesis;
-  if (!s) return aviso("Seu celular não tem leitura em voz alta.", "som");
+  if (!s) return aviso("Seu celular nÃ£o tem leitura em voz alta.", "som");
   if (s.speaking) { s.cancel(); return; }
   const partes = $$("h1, h2, p, .btn", telaAtual).map((n) => n.innerText.trim()).filter(Boolean);
   const fala = new SpeechSynthesisUtterance(partes.join(". "));
@@ -236,7 +236,7 @@ function ouvirTela() {
   aviso("Lendo a tela em voz alta. Toque de novo para parar.", "som");
 }
 
-/* ---------- Componentes de formulário ---------- */
+/* ---------- Componentes de formulÃ¡rio ---------- */
 const itemMarcavel = (rotulo, marcado) => `
   <button class="item" role="checkbox" aria-checked="${marcado}" data-item="${rotulo}">
     <span class="check">${icone("check", 18)}</span><span>${rotulo}</span>
@@ -254,14 +254,14 @@ function ligarItens(el, conjunto) {
    TELAS
    ========================================================= */
 const TELAS = {
-  /* ---------- 00 · Abertura ---------- */
+  /* ---------- 00 Â· Abertura ---------- */
   abertura: () => ({
     classe: "splash",
-    html: `<img src="img/logo.svg" alt="VIVA+" />`,
+    html: `<img src="assets/images/logo.svg" alt="VIVA+" />`,
     montar: () => agendar(() => ir("inicio", { efeito: "fade", substituir: true }), 1700),
   }),
 
-  /* ---------- 01 · Início ---------- */
+  /* ---------- 01 Â· InÃ­cio ---------- */
   inicio: () => ({
     html: `
       <div class="topo" style="justify-content:space-between">
@@ -271,35 +271,35 @@ const TELAS = {
       <div class="grow"></div>
       <div class="marca-inicio">
         <h1 class="sr-only">VIVA+</h1>
-        <img src="img/logo.svg" alt="VIVA+" />
+        <img src="assets/images/logo.svg" alt="VIVA+" />
         <p class="corpo-l sec center aparece-2">Quando o santo bate,<br />a vida acontece!</p>
       </div>
       <div class="grow"></div>
       <button class="btn btn--primario aparece-2" data-ir="dados">Primeiro acesso</button>
-      <button class="btn btn--secundario aparece-3" data-ir="login">Já tenho conta – Entrar</button>
+      <button class="btn btn--secundario aparece-3" data-ir="login">JÃ¡ tenho conta â€“ Entrar</button>
       <button class="btn-ouvir aparece-3" data-ouvir>${icone("som")}Ouvir a tela</button>`,
   }),
 
-  /* ---------- 01b · Celular + termos (passo 1) ---------- */
+  /* ---------- 01b Â· Celular + termos (passo 1) ---------- */
   dados: () => ({
     html: `
       ${topo({ passo: 1 })}
-      <h1 class="t-l">Vamos começar pelo seu celular</h1>
-      <p class="corpo-l sec">Você entra no app com seu número, sem senha difícil.</p>
+      <h1 class="t-l">Vamos comeÃ§ar pelo seu celular</h1>
+      <p class="corpo-l sec">VocÃª entra no app com seu nÃºmero, sem senha difÃ­cil.</p>
       <label class="campo"><span class="rotulo">Seu celular</span>
         <span class="input">${icone("celular")}<input id="cel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(61) 99999-9999" value="${E.celular}" /></span>
       </label>
       <div class="card" style="align-items:flex-start;padding:14px 16px">
         <button class="check-btn" id="termos" role="checkbox" aria-checked="false" aria-labelledby="txt-termos"><span class="check">${icone("check", 20)}</span></button>
         <div class="col" style="flex:1">
-          <p id="txt-termos" class="corpo-m" style="cursor:pointer">Li e aceito os Termos de uso e a Política de privacidade.</p>
+          <p id="txt-termos" class="corpo-m" style="cursor:pointer">Li e aceito os Termos de uso e a PolÃ­tica de privacidade.</p>
           <button class="link" style="align-self:flex-start" data-termos>Ler em linguagem simples</button>
         </div>
       </div>
       <ul class="garantias">
-        <li>${icone("escudo", 22)}Não vendemos seus dados.</li>
-        <li>${icone("escudo", 22)}Seu endereço não aparece para ninguém.</li>
-        <li>${icone("escudo", 22)}Você pode apagar sua conta quando quiser.</li>
+        <li>${icone("escudo", 22)}NÃ£o vendemos seus dados.</li>
+        <li>${icone("escudo", 22)}Seu endereÃ§o nÃ£o aparece para ninguÃ©m.</li>
+        <li>${icone("escudo", 22)}VocÃª pode apagar sua conta quando quiser.</li>
       </ul>
       <div class="grow"></div>
       <p class="dica" id="dica">Digite seu celular e marque a caixa dos termos.</p>
@@ -320,17 +320,17 @@ const TELAS = {
     },
   }),
 
-  /* ---------- 02 · RG (passo 2) ---------- */
+  /* ---------- 02 Â· RG (passo 2) ---------- */
   rg: () => ({
     html: `
       ${topo({ passo: 2 })}
-      <h1 class="t-l">Vamos confirmar que é você</h1>
-      <p class="corpo-l sec">É rápido e protege você e as outras usuárias.</p>
+      <h1 class="t-l">Vamos confirmar que Ã© vocÃª</h1>
+      <p class="corpo-l sec">Ã‰ rÃ¡pido e protege vocÃª e as outras usuÃ¡rias.</p>
       <div class="card"><span class="selo-num">1</span><div class="col"><h2 class="t-m" style="font-size:1.375rem">Foto do seu RG</h2><p class="corpo-m sec">Frente e verso, num lugar com boa luz.</p></div></div>
-      <div class="card"><span class="selo-num">2</span><div class="col"><h2 class="t-m" style="font-size:1.375rem">Foto do seu rosto</h2><p class="corpo-m sec">Para ter certeza de que é você mesma.</p></div></div>
-      <div class="card card--sucesso"><span style="color:var(--sucesso)">${icone("escudo", 32)}</span><p class="corpo-m">O VIVA+ nunca pede senha de banco nem código por mensagem.</p></div>
+      <div class="card"><span class="selo-num">2</span><div class="col"><h2 class="t-m" style="font-size:1.375rem">Foto do seu rosto</h2><p class="corpo-m sec">Para ter certeza de que Ã© vocÃª mesma.</p></div></div>
+      <div class="card card--sucesso"><span style="color:var(--sucesso)">${icone("escudo", 32)}</span><p class="corpo-m">O VIVA+ nunca pede senha de banco nem cÃ³digo por mensagem.</p></div>
       <div class="grow"></div>
-      <!-- Para usar a câmera de verdade: <input type="file" accept="image/*" capture="environment"> -->
+      <!-- Para usar a cÃ¢mera de verdade: <input type="file" accept="image/*" capture="environment"> -->
       <button class="btn btn--primario" id="foto">${icone("camera")}Tirar foto do RG</button>`,
     montar: (el) => {
       animarProgresso(el);
@@ -341,7 +341,7 @@ const TELAS = {
     },
   }),
 
-  /* ---------- 02b · Reconhecimento facial (passo 2) ---------- */
+  /* ---------- 02b Â· Reconhecimento facial (passo 2) ---------- */
   rosto: () => ({
     html: `
       ${topo({ passo: 2 })}
@@ -349,7 +349,7 @@ const TELAS = {
       <div class="camera" id="camera" aria-hidden="true">
         <div class="oval"></div><div class="scan"></div><div class="ok">${icone("check", 48)}</div>
       </div>
-      <p class="corpo-l center" id="instrucao">Encaixe o rosto no círculo, tire os óculos escuros e olhe para a tela.</p>
+      <p class="corpo-l center" id="instrucao">Encaixe o rosto no cÃ­rculo, tire os Ã³culos escuros e olhe para a tela.</p>
       <div class="grow"></div>
       <button class="btn btn--primario" id="foto">${icone("camera")}Tirar foto</button>`,
     montar: (el) => {
@@ -357,83 +357,83 @@ const TELAS = {
       $("#foto", el).addEventListener("click", (e) => {
         e.currentTarget.style.opacity = 0; e.currentTarget.disabled = true;
         $("#camera", el).classList.add("confirmado");
-        $("#titulo", el).textContent = "Pronto! É você mesma 😊";
-        $("#instrucao", el).textContent = "Foto confirmada com segurança.";
+        $("#titulo", el).textContent = "Pronto! Ã‰ vocÃª mesma ðŸ˜Š";
+        $("#instrucao", el).textContent = "Foto confirmada com seguranÃ§a.";
         navigator.vibrate?.(60);
         agendar(() => ir("deficiencia"), 1500);
       });
     },
   }),
 
-  /* ---------- 03 · Deficiência (passo 3) ---------- */
+  /* ---------- 03 Â· DeficiÃªncia (passo 3) ---------- */
   deficiencia: () => ({
     html: `
       ${topo({ passo: 3 })}
-      <p class="t-xl roxo">Oi, ${NOME}! 👋</p>
-      <h1 class="t-l">Você tem alguma deficiência ou neurodivergência?</h1>
-      <p class="corpo-l sec">Assim mostramos lugares com a acessibilidade certa para você.</p>
+      <p class="t-xl roxo">Oi, ${NOME}! ðŸ‘‹</p>
+      <h1 class="t-l">VocÃª tem alguma deficiÃªncia ou neurodivergÃªncia?</h1>
+      <p class="corpo-l sec">Assim mostramos lugares com a acessibilidade certa para vocÃª.</p>
       <div class="grow"></div>
       <button class="btn btn--secundario" data-ir="deficiencias">Sim</button>
-      <button class="btn btn--secundario" data-ir="comorbidade">Não</button>`,
+      <button class="btn btn--secundario" data-ir="comorbidade">NÃ£o</button>`,
     montar: animarProgresso,
   }),
 
-  /* ---------- 03b · Quais deficiências / neurodivergências ---------- */
+  /* ---------- 03b Â· Quais deficiÃªncias / neurodivergÃªncias ---------- */
   deficiencias: () => ({
     html: `
       ${topo({ passo: 3 })}
-      <h1 class="t-l">O que você tem?</h1>
+      <h1 class="t-l">O que vocÃª tem?</h1>
       <p class="corpo-m sec">Pode marcar mais de uma. Assim mostramos lugares com a acessibilidade certa.</p>
       <div class="lista">
-        <h2 class="grupo-titulo">Deficiências</h2>
+        <h2 class="grupo-titulo">DeficiÃªncias</h2>
         ${DADOS.deficiencias.map((d) => itemMarcavel(d, E.deficiencias.has(d))).join("")}
-        <h2 class="grupo-titulo">Neurodivergências</h2>
+        <h2 class="grupo-titulo">NeurodivergÃªncias</h2>
         ${DADOS.neurodivergencias.map((d) => itemMarcavel(d, E.deficiencias.has(d))).join("")}
         <label class="campo"><span class="rotulo">Outras:</span>
-          <span class="input"><textarea placeholder="Escreva aqui…" id="outras"></textarea></span></label>
+          <span class="input"><textarea placeholder="Escreva aquiâ€¦" id="outras"></textarea></span></label>
       </div>
       <button class="btn btn--primario" data-ir="comorbidade">Continuar</button>`,
     montar: (el) => { animarProgresso(el); ligarItens(el, E.deficiencias); },
   }),
 
-  /* ---------- 04 · Comorbidade (passo 4) ---------- */
+  /* ---------- 04 Â· Comorbidade (passo 4) ---------- */
   comorbidade: () => ({
     html: `
       ${topo({ passo: 4 })}
-      <h1 class="t-l">Você tem alguma comorbidade?</h1>
-      <div class="card card--roxo"><p class="corpo-m">Comorbidade é um problema de saúde que acompanha você no dia a dia, como pressão alta ou diabetes.</p></div>
+      <h1 class="t-l">VocÃª tem alguma comorbidade?</h1>
+      <div class="card card--roxo"><p class="corpo-m">Comorbidade Ã© um problema de saÃºde que acompanha vocÃª no dia a dia, como pressÃ£o alta ou diabetes.</p></div>
       <div class="grow"></div>
       <button class="btn btn--secundario" data-ir="comorbidades">Sim</button>
-      <button class="btn btn--secundario" data-ir="raca">Não</button>`,
+      <button class="btn btn--secundario" data-ir="raca">NÃ£o</button>`,
     montar: animarProgresso,
   }),
 
-  /* ---------- 04b · Quais comorbidades ---------- */
+  /* ---------- 04b Â· Quais comorbidades ---------- */
   comorbidades: () => ({
     html: `
       ${topo({ passo: 4 })}
       <h1 class="t-l">Quais comorbidades?</h1>
-      <p class="corpo-m sec">Pode marcar mais de uma. Essa informação fica protegida.</p>
+      <p class="corpo-m sec">Pode marcar mais de uma. Essa informaÃ§Ã£o fica protegida.</p>
       <div class="lista">
         ${DADOS.comorbidades.map((d) => itemMarcavel(d, E.comorbidades.has(d))).join("")}
         <label class="campo"><span class="rotulo">Outra:</span>
-          <span class="input"><textarea placeholder="Escreva aqui…"></textarea></span></label>
+          <span class="input"><textarea placeholder="Escreva aquiâ€¦"></textarea></span></label>
       </div>
       <button class="btn btn--primario" data-ir="raca">Continuar</button>`,
     montar: (el) => { animarProgresso(el); ligarItens(el, E.comorbidades); },
   }),
 
-  /* ---------- 05 · Cor ou raça (passo 5, obrigatória) ---------- */
+  /* ---------- 05 Â· Cor ou raÃ§a (passo 5, obrigatÃ³ria) ---------- */
   raca: () => ({
     html: `
       ${topo({ passo: 5 })}
-      <h1 class="t-l">Qual é a sua cor ou raça?</h1>
-      <p class="corpo-l sec">Toque na opção com que você se identifica.</p>
-      <div class="circulos" role="radiogroup" aria-label="Cor ou raça">
+      <h1 class="t-l">Qual Ã© a sua cor ou raÃ§a?</h1>
+      <p class="corpo-l sec">Toque na opÃ§Ã£o com que vocÃª se identifica.</p>
+      <div class="circulos" role="radiogroup" aria-label="Cor ou raÃ§a">
         ${DADOS.racas.map((r) => `<button class="circulo" role="radio" aria-checked="${E.raca === r}" data-raca="${r}">${r}<span class="marca">${icone("check", 16)}</span></button>`).join("")}
       </div>
       <div class="grow"></div>
-      <p class="dica ${E.raca ? "oculta" : ""}" id="dica">Escolha uma opção para continuar.</p>
+      <p class="dica ${E.raca ? "oculta" : ""}" id="dica">Escolha uma opÃ§Ã£o para continuar.</p>
       <button class="btn btn--primario" id="continuar" ${E.raca ? "" : "disabled"} data-ir="mora">Continuar</button>`,
     montar: (el) => {
       animarProgresso(el);
@@ -445,30 +445,30 @@ const TELAS = {
     },
   }),
 
-  /* ---------- 06 · Onde você mora (passo 6) ---------- */
+  /* ---------- 06 Â· Onde vocÃª mora (passo 6) ---------- */
   mora: () => ({
     html: `
       ${topo({ passo: 6 })}
-      <h1 class="t-l">Onde você mora?</h1>
-      <p class="corpo-l sec">Vamos mostrar lugares e companhias perto de você.</p>
+      <h1 class="t-l">Onde vocÃª mora?</h1>
+      <p class="corpo-l sec">Vamos mostrar lugares e companhias perto de vocÃª.</p>
       <div style="display:grid;place-items:center;padding-top:12px">
         <span class="pin">${icone("local", 72)}</span>
       </div>
-      <p class="corpo-m sec center">Seu endereço nunca aparece para outras pessoas.</p>
+      <p class="corpo-m sec center">Seu endereÃ§o nunca aparece para outras pessoas.</p>
       <label class="campo" id="campo-cep" hidden><span class="rotulo">Seu CEP</span>
         <span class="input">${icone("local")}<input id="cep" inputmode="numeric" placeholder="00000-000" /></span></label>
       <div class="grow"></div>
-      <button class="btn btn--primario" id="loc">${icone("local")}Usar minha localização</button>
+      <button class="btn btn--primario" id="loc">${icone("local")}Usar minha localizaÃ§Ã£o</button>
       <button class="btn btn--secundario" id="digitar">Digitar meu CEP</button>`,
     montar: (el) => {
       animarProgresso(el);
       const seguir = () => ir("contato");
       $("#loc", el).addEventListener("click", () => {
         if (!navigator.geolocation) return seguir();
-        aviso("Procurando sua localização…", "local");
+        aviso("Procurando sua localizaÃ§Ã£oâ€¦", "local");
         navigator.geolocation.getCurrentPosition(
-          () => { aviso("Localização encontrada!", "check"); agendar(seguir, 600); },
-          () => { aviso("Não deu para achar. Tudo bem, digite seu CEP.", "local"); $("#digitar", el).click(); },
+          () => { aviso("LocalizaÃ§Ã£o encontrada!", "check"); agendar(seguir, 600); },
+          () => { aviso("NÃ£o deu para achar. Tudo bem, digite seu CEP.", "local"); $("#digitar", el).click(); },
           { timeout: 6000 });
       });
       $("#digitar", el).addEventListener("click", (e) => {
@@ -486,13 +486,13 @@ const TELAS = {
     },
   }),
 
-  /* ---------- 07 · Contato de confiança (passo 7) ---------- */
+  /* ---------- 07 Â· Contato de confianÃ§a (passo 7) ---------- */
   contato: () => ({
     html: `
       ${topo({ passo: 7 })}
-      <h1 class="t-l">Indique um contato de confiança</h1>
-      <p class="corpo-m sec">Ela vira seu contato de emergência e recebe sua localização quando você sair.</p>
-      <label class="campo"><span class="rotulo">Nome</span><span class="input">${icone("pessoa")}<input id="nome" autocomplete="name" placeholder="Ex.: Cláudia (filha)" /></span></label>
+      <h1 class="t-l">Indique um contato de confianÃ§a</h1>
+      <p class="corpo-m sec">Ela vira seu contato de emergÃªncia e recebe sua localizaÃ§Ã£o quando vocÃª sair.</p>
+      <label class="campo"><span class="rotulo">Nome</span><span class="input">${icone("pessoa")}<input id="nome" autocomplete="name" placeholder="Ex.: ClÃ¡udia (filha)" /></span></label>
       <label class="campo"><span class="rotulo">Celular</span><span class="input">${icone("celular")}<input id="celc" type="tel" inputmode="numeric" placeholder="(61) 99999-9999" /></span></label>
       <label class="campo"><span class="rotulo">E-mail (opcional)</span><span class="input">${icone("email")}<input id="email" type="email" inputmode="email" placeholder="Ex.: claudia@email.com" /></span></label>
       <div class="grow"></div>
@@ -505,24 +505,24 @@ const TELAS = {
       cel.addEventListener("input", () => { cel.value = mascaraCelular(cel.value); validar(); });
       bt.addEventListener("click", () => {
         E.contato = { nome: nome.value.trim(), celular: cel.value, email: $("#email", el).value.trim() };
-        aviso(`${E.contato.nome.split(" ")[0]} agora é seu contato de confiança.`, "escudo");
+        aviso(`${E.contato.nome.split(" ")[0]} agora Ã© seu contato de confianÃ§a.`, "escudo");
         ir("gostos");
       });
     },
   }),
 
-  /* ---------- 08 · Do que você gosta? (swipe, passo 8) ---------- */
+  /* ---------- 08 Â· Do que vocÃª gosta? (swipe, passo 8) ---------- */
   gostos: () => ({
     html: `
       ${topo({ passo: 8 })}
-      <h1 class="t-l">Do que você gosta?</h1>
+      <h1 class="t-l">Do que vocÃª gosta?</h1>
       <p class="rotulo roxo" id="contador"></p>
       <div class="deck" id="deck">
         <div class="deck__fim" id="fim"></div>
       </div>
       <div class="acoes" id="acoes">
-        <button class="acao acao--p" id="desfazer" aria-label="Voltar o último cartão"><span class="bola">${icone("desfazer", 22)}</span>Voltar</button>
-        <button class="acao acao--g acao--nao" id="nao"><span class="bola">${icone("fechar", 32)}</span>Não gosto</button>
+        <button class="acao acao--p" id="desfazer" aria-label="Voltar o Ãºltimo cartÃ£o"><span class="bola">${icone("desfazer", 22)}</span>Voltar</button>
+        <button class="acao acao--g acao--nao" id="nao"><span class="bola">${icone("fechar", 32)}</span>NÃ£o gosto</button>
         <button class="acao acao--g acao--sim" id="sim"><span class="bola">${icone("coracao", 32, 'fill="currentColor"')}</span>Gosto</button>
       </div>`,
     montar: (el) => {
@@ -530,24 +530,24 @@ const TELAS = {
       const G = E.gostos, total = DADOS.gostos.length;
       const contador = () => {
         $("#contador", el).textContent = G.idx < total
-          ? `${G.idx + 1} de ${total} · arraste ou toque no ♡ se você gosta`
+          ? `${G.idx + 1} de ${total} Â· arraste ou toque no â™¡ se vocÃª gosta`
           : G.curtidos.size ? "Tudo pronto!" : "Nenhuma atividade curtida ainda";
       };
       const mostrarFim = () => {
         const nomes = DADOS.gostos.filter((g) => G.curtidos.has(g.id)).map((g) => g.nome);
         $("#fim", el).innerHTML = nomes.length
-          ? `<h2 class="t-l">Pronto, ${NOME}! 🎉</h2><p class="corpo-m sec">Você curtiu: ${nomes.join(", ")}. Vamos mostrar lugares e companhias com esses interesses.</p>
+          ? `<h2 class="t-l">Pronto, ${NOME}! ðŸŽ‰</h2><p class="corpo-m sec">VocÃª curtiu: ${nomes.join(", ")}. Vamos mostrar lugares e companhias com esses interesses.</p>
              <button class="btn btn--primario" data-ir="boasvindas">Continuar</button>`
-          : `<h2 class="t-l">Curta pelo menos uma 💜</h2><p class="corpo-m sec">Assim conseguimos encontrar companhias e lugares que combinam com você.</p>
+          : `<h2 class="t-l">Curta pelo menos uma ðŸ’œ</h2><p class="corpo-m sec">Assim conseguimos encontrar companhias e lugares que combinam com vocÃª.</p>
              <button class="btn btn--secundario" id="denovo">Ver de novo</button>`;
         $("#denovo", el)?.addEventListener("click", () => { G.idx = 0; G.hist = []; G.curtidos.clear(); ir("gostos", { efeito: "fade", substituir: true }); });
-        // "Gosto" e "Não gosto" ficam apagados; o "Voltar" continua disponível
+        // "Gosto" e "NÃ£o gosto" ficam apagados; o "Voltar" continua disponÃ­vel
         $("#sim", el).disabled = $("#nao", el).disabled = true;
         $("#sim", el).style.opacity = $("#nao", el).style.opacity = .35;
       };
       const b = new Baralho($("#deck", el), {
         itens: DADOS.gostos, inicio: G.idx, historico: G.hist,
-        rotulos: { sim: "GOSTO", nao: "NÃO GOSTO" },
+        rotulos: { sim: "GOSTO", nao: "NÃƒO GOSTO" },
         render: (g) => `<div class="gosto" style="position:absolute;inset:0"><img src="${g.foto}" alt="" />
             <div class="gosto__legenda"><h2 class="t-xl">${g.nome}</h2><p class="corpo-l">${g.desc}</p></div></div>`,
         aoDecidir: (g, gostou, idx) => { G.idx = idx; if (gostou) G.curtidos.add(g.id); contador(); },
@@ -567,43 +567,43 @@ const TELAS = {
     },
   }),
 
-  /* ---------- 09 · Boas-vindas ---------- */
+  /* ---------- 09 Â· Boas-vindas ---------- */
   boasvindas: () => ({
     html: `
       <div class="topo" style="justify-content:flex-end">${botaoAjuda()}</div>
       <div class="col" style="align-items:center;gap:20px;text-align:center">
         <span class="coracao-grande aparece">${icone("coracao", 64, 'fill="currentColor"')}</span>
         <h1 class="t-xl aparece-2">Prazer em te receber, ${NOME}!</h1>
-        <p class="corpo-l sec aparece-3">Escolha os lugares que você quer conhecer. Quando outra mulher da sua região quiser ir ao mesmo lugar, a gente avisa.</p>
+        <p class="corpo-l sec aparece-3">Escolha os lugares que vocÃª quer conhecer. Quando outra mulher da sua regiÃ£o quiser ir ao mesmo lugar, a gente avisa.</p>
       </div>
       <div class="card card--roxo aparece-3" style="flex-direction:column;align-items:flex-start;gap:12px">
         <p class="corpo-l row"><span style="color:var(--rosa-forte)">${icone("coracao", 28)}</span>Arraste para a direita: quero ir</p>
-        <p class="corpo-l row">${icone("fechar", 28)}Arraste para a esquerda: agora não</p>
+        <p class="corpo-l row">${icone("fechar", 28)}Arraste para a esquerda: agora nÃ£o</p>
       </div>
       <div class="grow"></div>
-      <button class="btn btn--primario" id="comecar">Começar</button>`,
+      <button class="btn btn--primario" id="comecar">ComeÃ§ar</button>`,
     montar: (el) => $("#comecar", el).addEventListener("click", () => ir("descobrir", { efeito: "fade", raiz: true })),
   }),
 
-  /* ---------- 10 · Descobrir lugares (swipe) ---------- */
+  /* ---------- 10 Â· Descobrir lugares (swipe) ---------- */
   descobrir: () => ({
     html: `
       <div class="topo" style="justify-content:space-between">
-        <img src="img/logo.svg" alt="VIVA+" class="logo-mini" />
+        <img src="assets/images/logo.svg" alt="VIVA+" class="logo-mini" />
         ${botaoAjuda()}
       </div>
       <h1 class="t-m">Quer ir a este lugar?</h1>
       <div class="deck" id="deck">
         <div class="deck__fim">
           <span class="pin" style="width:96px;height:96px;background:#fff">${icone("calendario", 44)}</span>
-          <h2 class="t-l">Por hoje é só!</h2>
-          <p class="corpo-m sec">Você viu todos os lugares perto de você. Amanhã tem novidades!</p>
+          <h2 class="t-l">Por hoje Ã© sÃ³!</h2>
+          <p class="corpo-m sec">VocÃª viu todos os lugares perto de vocÃª. AmanhÃ£ tem novidades!</p>
           <button class="btn btn--secundario" id="denovo">Ver de novo</button>
         </div>
       </div>
       <div class="acoes" id="acoes">
-        <button class="acao acao--p" id="desfazer" aria-label="Voltar o último lugar"><span class="bola">${icone("desfazer", 22)}</span>Voltar</button>
-        <button class="acao acao--g acao--nao" id="nao"><span class="bola">${icone("fechar", 32)}</span>Agora não</button>
+        <button class="acao acao--p" id="desfazer" aria-label="Voltar o Ãºltimo lugar"><span class="bola">${icone("desfazer", 22)}</span>Voltar</button>
+        <button class="acao acao--g acao--nao" id="nao"><span class="bola">${icone("fechar", 32)}</span>Agora nÃ£o</button>
         <button class="acao acao--g acao--sim" id="sim"><span class="bola">${icone("coracao", 32, 'fill="currentColor"')}</span>Quero ir</button>
         <button class="acao acao--p" id="salvar" aria-label="Salvar nos favoritos"><span class="bola">${icone("estrela", 22)}</span>Salvar</button>
       </div>`,
@@ -612,11 +612,11 @@ const TELAS = {
       const acoes = $("#acoes", el);
       const b = new Baralho($("#deck", el), {
         itens: DADOS.lugares, inicio: L.idx, historico: L.hist,
-        rotulos: { sim: "QUERO IR", nao: "AGORA NÃO" },
+        rotulos: { sim: "QUERO IR", nao: "AGORA NÃƒO" },
         render: (l) => `
           <div class="lugar__foto"><img src="${l.foto}" alt="Foto: ${l.nome}" />
             <div class="selos">
-              ${l.acessivel ? `<span class="selo selo--ok">${icone("acessivel", 18)}Acessível</span>` : ""}
+              ${l.acessivel ? `<span class="selo selo--ok">${icone("acessivel", 18)}AcessÃ­vel</span>` : ""}
               ${l.pet ? `<span class="selo selo--pet">${icone("pata", 18)}Pet friendly</span>` : ""}
             </div></div>
           <div class="lugar__info">
@@ -628,7 +628,7 @@ const TELAS = {
         aoDecidir: (l, gostou, idx) => {
           L.idx = idx;
           if (gostou && l.match) { navigator.vibrate?.([80, 60, 120]); agendar(() => ir("match", { efeito: "fade" }), 120); }
-          else if (gostou) aviso("Salvo! A gente avisa quando outra mulher quiser ir também.");
+          else if (gostou) aviso("Salvo! A gente avisa quando outra mulher quiser ir tambÃ©m.");
         },
         aoDesfazer: () => { L.idx = b.idx; acoes.classList.remove("desativado"); },
         aoAcabar: () => acoes.classList.add("desativado"),
@@ -643,7 +643,7 @@ const TELAS = {
     },
   }),
 
-  /* ---------- 11 · O santo bateu! ---------- */
+  /* ---------- 11 Â· O santo bateu! ---------- */
   match: () => {
     const l = DADOS.lugares.find((x) => x.match);
     return {
@@ -653,20 +653,20 @@ const TELAS = {
         <div class="topo" style="justify-content:flex-end;width:100%">${botaoAjuda()}</div>
         <div class="grow"></div>
         <div class="match__fotos">
-          <img class="match__foto match__foto--a" src="img/suely.jpg" alt="${NOME}" />
+          <img class="match__foto match__foto--a" src="assets/images/suely.jpg" alt="${NOME}" />
           <img class="match__foto match__foto--b" src="${l.match.foto}" alt="${l.match.nome}" />
-          <img class="florzinha" src="img/florzinha.png" alt="Florzinha, a mascote do VIVA+" />
+          <img class="florzinha" src="assets/images/florzinha.png" alt="Florzinha, a mascote do VIVA+" />
         </div>
         <h1 class="t-xl match__titulo">O santo bateu!</h1>
-        <p class="corpo-l aparece-3">A ${l.match.nome}, ${l.match.idade} anos, também quer ir ao ${l.nome}.</p>
+        <p class="corpo-l aparece-3">A ${l.match.nome}, ${l.match.idade} anos, tambÃ©m quer ir ao ${l.nome}.</p>
         <div class="card card--roxo aparece-3" style="width:100%;color:var(--texto)">
           <span class="roxo">${icone("musica", 28)}</span>
-          <div class="col" style="text-align:left"><h2 class="t-m" style="font-size:1.375rem">${l.nome}</h2><p class="legenda sec">${l.distancia.split(" · ")[0]} · ${l.match.quando}</p></div>
+          <div class="col" style="text-align:left"><h2 class="t-m" style="font-size:1.375rem">${l.nome}</h2><p class="legenda sec">${l.distancia.split(" Â· ")[0]} Â· ${l.match.quando}</p></div>
         </div>
         <div class="grow"></div>
         <button class="btn btn--destaque" data-ir="chat">Quero ir com a ${l.match.nome}</button>
-        <button class="btn btn--secundario" id="agora-nao">Agora não</button>
-        <p class="legenda center" style="opacity:.9">Dica: marque o primeiro encontro em um lugar público.</p>`,
+        <button class="btn btn--secundario" id="agora-nao">Agora nÃ£o</button>
+        <p class="legenda center" style="opacity:.9">Dica: marque o primeiro encontro em um lugar pÃºblico.</p>`,
       montar: (el) => {
         soltarConfete($("#confete", el));
         $("#agora-nao", el).addEventListener("click", () => voltar("fade"));
@@ -674,7 +674,7 @@ const TELAS = {
     };
   },
 
-  /* ---------- 12 · Conversa dentro do app ---------- */
+  /* ---------- 12 Â· Conversa dentro do app ---------- */
   chat: () => {
     const l = DADOS.lugares.find((x) => x.match);
     return {
@@ -686,17 +686,17 @@ const TELAS = {
           <div class="col" style="flex:1;gap:0"><h1 class="t-m" style="font-size:1.375rem">${l.match.nome}, ${l.match.idade}</h1><span class="legenda sec">${l.nome}</span></div>
           ${botaoAjuda()}
         </header>
-        <div class="aviso-priv"><span style="color:var(--sucesso)">${icone("cadeado", 20)}</span>Conversa protegida: seu número não aparece para a ${l.match.nome}.</div>
+        <div class="aviso-priv"><span style="color:var(--sucesso)">${icone("cadeado", 20)}</span>Conversa protegida: seu nÃºmero nÃ£o aparece para a ${l.match.nome}.</div>
         <div class="mensagens" id="msgs" aria-live="polite">
-          <div class="msg msg--sistema">Vocês duas querem ir ao ${l.nome} 💃</div>
-          <div class="msg msg--dela">Oi, ${NOME}! Que bom que você também gosta de forró 😊<small>${new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</small></div>
+          <div class="msg msg--sistema">VocÃªs duas querem ir ao ${l.nome} ðŸ’ƒ</div>
+          <div class="msg msg--dela">Oi, ${NOME}! Que bom que vocÃª tambÃ©m gosta de forrÃ³ ðŸ˜Š<small>${new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</small></div>
         </div>
         <div class="respostas" id="respostas">
-          ${["Vamos juntas?", "Que dia fica bom?", `Oi, ${l.match.nome}! 😊`].map((r, i) => `<button class="chip" style="animation-delay:${0.2 + i * 0.1}s" data-resp="${r}">${r}</button>`).join("")}
+          ${["Vamos juntas?", "Que dia fica bom?", `Oi, ${l.match.nome}! ðŸ˜Š`].map((r, i) => `<button class="chip" style="animation-delay:${0.2 + i * 0.1}s" data-resp="${r}">${r}</button>`).join("")}
         </div>
         <form class="compositor" id="form">
-          <label class="input"><span class="sr-only">Mensagem</span><input id="texto" autocomplete="off" placeholder="Escreva ou grave um áudio…" /></label>
-          <button class="btn-mic" id="mic" type="button" aria-label="Gravar áudio">${icone("microfone", 26)}</button>
+          <label class="input"><span class="sr-only">Mensagem</span><input id="texto" autocomplete="off" placeholder="Escreva ou grave um Ã¡udioâ€¦" /></label>
+          <button class="btn-mic" id="mic" type="button" aria-label="Gravar Ã¡udio">${icone("microfone", 26)}</button>
         </form>`,
       montar: (el) => {
         const msgs = $("#msgs", el), texto = $("#texto", el), mic = $("#mic", el);
@@ -707,14 +707,14 @@ const TELAS = {
           if (E.conversaIniciada) return;
           E.conversaIniciada = true;
           agendar(() => {
-            const dig = add(`<div class="msg msg--dela digitando" aria-label="${l.match.nome} está digitando"><i></i><i></i><i></i></div>`);
+            const dig = add(`<div class="msg msg--dela digitando" aria-label="${l.match.nome} estÃ¡ digitando"><i></i><i></i><i></i></div>`);
             agendar(() => {
               dig.remove();
-              add(`<div class="msg msg--dela">Sábado às 16h! A roda de forró começa nessa hora 💃<small>${hora()}</small></div>`);
+              add(`<div class="msg msg--dela">SÃ¡bado Ã s 16h! A roda de forrÃ³ comeÃ§a nessa hora ðŸ’ƒ<small>${hora()}</small></div>`);
               agendar(() => {
                 add(`<div class="encontro">
                   <span class="rotulo roxo row" style="gap:8px">${icone("calendario", 20)}Encontro sugerido</span>
-                  <strong class="t-m" style="font-size:1.375rem">${l.nome} · ${l.match.quando}</strong>
+                  <strong class="t-m" style="font-size:1.375rem">${l.nome} Â· ${l.match.quando}</strong>
                   <button class="btn btn--primario" data-ir="vamosla">Confirmar encontro</button></div>`);
               }, 600);
             }, 1700);
@@ -731,7 +731,7 @@ const TELAS = {
         const atualizarBotao = () => {
           const temTexto = texto.value.trim().length > 0;
           mic.innerHTML = temTexto ? icone("enviar", 24) : icone("microfone", 26);
-          mic.setAttribute("aria-label", temTexto ? "Enviar mensagem" : "Gravar áudio");
+          mic.setAttribute("aria-label", temTexto ? "Enviar mensagem" : "Gravar Ã¡udio");
         };
         texto.addEventListener("input", atualizarBotao);
         $("#form", el).addEventListener("submit", (e) => { e.preventDefault(); enviar(texto.value); });
@@ -739,15 +739,15 @@ const TELAS = {
           if (texto.value.trim()) return enviar(texto.value);
           gravando = !gravando;
           mic.classList.toggle("gravando", gravando);
-          if (gravando) aviso("Gravando… toque de novo para enviar.", "microfone");
-          else enviar("🎤 Mensagem de voz · 0:05");
+          if (gravando) aviso("Gravandoâ€¦ toque de novo para enviar.", "microfone");
+          else enviar("ðŸŽ¤ Mensagem de voz Â· 0:05");
         });
-        $$("[data-resp]", el).forEach((b) => b.addEventListener("click", () => enviar(b.dataset.resp === "Vamos juntas?" ? "Vamos juntas? Que dia fica bom pra você?" : b.dataset.resp)));
+        $$("[data-resp]", el).forEach((b) => b.addEventListener("click", () => enviar(b.dataset.resp === "Vamos juntas?" ? "Vamos juntas? Que dia fica bom pra vocÃª?" : b.dataset.resp)));
       },
     };
   },
 
-  /* ---------- 13 · Vamos lá? ---------- */
+  /* ---------- 13 Â· Vamos lÃ¡? ---------- */
   vamosla: () => {
     const l = DADOS.lugares.find((x) => x.match);
     const contato = E.contato?.nome?.split(" ")[0];
@@ -760,18 +760,18 @@ const TELAS = {
     return {
       html: `
         ${topo({})}
-        <h1 class="t-l">Vamos lá, ${NOME}?</h1>
+        <h1 class="t-l">Vamos lÃ¡, ${NOME}?</h1>
         <div class="card"><span class="pin" style="width:52px;height:52px">${icone("local", 26)}</span>
-          <div class="col"><strong class="t-m" style="font-size:1.375rem">${l.nome}, com a ${l.match.nome}</strong><span class="legenda sec">${l.match.quando} · ${l.distancia.split(" · ")[0]}</span></div></div>
-        <h2 class="t-m">Como você quer ir?</h2>
+          <div class="col"><strong class="t-m" style="font-size:1.375rem">${l.nome}, com a ${l.match.nome}</strong><span class="legenda sec">${l.match.quando} Â· ${l.distancia.split(" Â· ")[0]}</span></div></div>
+        <h2 class="t-m">Como vocÃª quer ir?</h2>
         <div role="radiogroup" aria-label="Transporte" style="display:grid;gap:12px">
           ${opcao("mulher", "Uber Mulher", "Com motorista mulher")}
           ${opcao("pcd", "Uber Mulher PcD", "Motorista mulher e carro adaptado")}
         </div>
         <div class="card card--sucesso"><span style="color:var(--sucesso)">${icone("escudo", 28)}</span>
-          <p class="corpo-m">${contato ? `Sua localização vai para a ${contato} durante todo o trajeto.` : "Sua localização vai para o seu contato de confiança durante o trajeto."}</p></div>
+          <p class="corpo-m">${contato ? `Sua localizaÃ§Ã£o vai para a ${contato} durante todo o trajeto.` : "Sua localizaÃ§Ã£o vai para o seu contato de confianÃ§a durante o trajeto."}</p></div>
         <div class="grow"></div>
-        <!-- No app real: abrir o Uber com origem/destino já preenchidos (deep link) -->
+        <!-- No app real: abrir o Uber com origem/destino jÃ¡ preenchidos (deep link) -->
         <button class="btn btn--primario" data-ir="trajeto">${icone("carro")}Chamar o carro</button>`,
       montar: (el) => $$("[data-uber]", el).forEach((b) => b.addEventListener("click", () => {
         E.uber = b.dataset.uber;
@@ -780,7 +780,7 @@ const TELAS = {
     };
   },
 
-  /* ---------- 14 · Trajeto + localização enviada ---------- */
+  /* ---------- 14 Â· Trajeto + localizaÃ§Ã£o enviada ---------- */
   trajeto: () => {
     const contato = E.contato?.nome?.split(" ")[0] || "seu contato";
     return {
@@ -796,26 +796,26 @@ const TELAS = {
         </div>
         <div class="card card--sucesso surge" style="animation-delay:.7s">
           <span class="ok-redondo">${icone("check", 26)}</span>
-          <div class="col"><h1 class="t-m" style="font-size:1.375rem">Localização enviada para ${contato === "seu contato" ? contato : "a " + contato}</h1>
-          <p class="legenda sec">Ela acompanha seu trajeto até você chegar.</p></div>
+          <div class="col"><h1 class="t-m" style="font-size:1.375rem">LocalizaÃ§Ã£o enviada para ${contato === "seu contato" ? contato : "a " + contato}</h1>
+          <p class="legenda sec">Ela acompanha seu trajeto atÃ© vocÃª chegar.</p></div>
         </div>
         <div class="card surge" style="animation-delay:1.1s">
           <span class="roxo">${icone("carro", 32)}</span>
-          <div class="col"><strong class="t-m" style="font-size:1.375rem">Mariana chega em 4 min</strong><span class="legenda sec">Onix prata · placa ABC1D23</span></div>
+          <div class="col"><strong class="t-m" style="font-size:1.375rem">Mariana chega em 4 min</strong><span class="legenda sec">Onix prata Â· placa ABC1D23</span></div>
         </div>
         <div class="grow"></div>
         <button class="btn btn--primario" data-ir="avaliacao">Cheguei bem!</button>`,
     };
   },
 
-  /* ---------- 15 · Avaliação ---------- */
+  /* ---------- 15 Â· AvaliaÃ§Ã£o ---------- */
   avaliacao: () => {
     const l = DADOS.lugares.find((x) => x.match);
     const pergunta = (id, t) => `
       <div class="col" style="gap:10px"><p class="corpo-l">${t}</p>
         <div class="segmento" role="radiogroup" aria-label="${t}">
           <button role="radio" aria-checked="false" data-q="${id}">Sim</button>
-          <button role="radio" aria-checked="false" data-q="${id}">Não</button>
+          <button role="radio" aria-checked="false" data-q="${id}">NÃ£o</button>
         </div></div>`;
     return {
       html: `
@@ -826,10 +826,10 @@ const TELAS = {
         </div>
         <p class="legenda sec center">Toque nas estrelas para dar sua nota.</p>
         <h2 class="t-m">E o ${l.nome}?</h2>
-        ${pergunta("acessivel", "O lugar era acessível?")}
-        ${pergunta("segura", "Você se sentiu segura?")}
+        ${pergunta("acessivel", "O lugar era acessÃ­vel?")}
+        ${pergunta("segura", "VocÃª se sentiu segura?")}
         <div class="grow"></div>
-        <button class="btn btn--primario" id="enviar" disabled>Enviar avaliação</button>`,
+        <button class="btn btn--primario" id="enviar" disabled>Enviar avaliaÃ§Ã£o</button>`,
       montar: (el) => {
         const estrelas = $$("[data-nota]", el);
         estrelas.forEach((b) => b.addEventListener("click", () => {
@@ -845,14 +845,14 @@ const TELAS = {
           $$("button", g).forEach((x) => x.setAttribute("aria-checked", x === b));
         })));
         $("#enviar", el).addEventListener("click", () => {
-          aviso("Obrigada pela avaliação! 💜", "estrela");
+          aviso("Obrigada pela avaliaÃ§Ã£o! ðŸ’œ", "estrela");
           agendar(() => ir("descobrir", { efeito: "fade", raiz: true }), 900);
         });
       },
     };
   },
 
-  /* ---------- Login: escolher qual celular recebe o código ---------- */
+  /* ---------- Login: escolher qual celular recebe o cÃ³digo ---------- */
   login: () => {
     const meu = E.login === "meu";
     const opcao = (id, ic, t, d) => `
@@ -865,21 +865,21 @@ const TELAS = {
       html: `
         ${topo({})}
         <h1 class="t-l">Que bom te ver de novo!</h1>
-        <p class="corpo-l sec">Você entra com um código por SMS. Qual celular vai receber o código?</p>
-        <div role="radiogroup" aria-label="Celular que recebe o código" style="display:grid;gap:12px">
-          ${opcao("meu", "celular", "Meu celular", "O código chega no seu número.")}
-          ${opcao("contato", "pessoa", "Celular do meu contato", "Se você trocou de número ou está sem celular.")}
+        <p class="corpo-l sec">VocÃª entra com um cÃ³digo por SMS. Qual celular vai receber o cÃ³digo?</p>
+        <div role="radiogroup" aria-label="Celular que recebe o cÃ³digo" style="display:grid;gap:12px">
+          ${opcao("meu", "celular", "Meu celular", "O cÃ³digo chega no seu nÃºmero.")}
+          ${opcao("contato", "pessoa", "Celular do meu contato", "Se vocÃª trocou de nÃºmero ou estÃ¡ sem celular.")}
         </div>
-        <label class="campo"><span class="rotulo" id="rot-cel">${meu ? "Seu celular" : "Celular do contato de emergência"}</span>
+        <label class="campo"><span class="rotulo" id="rot-cel">${meu ? "Seu celular" : "Celular do contato de emergÃªncia"}</span>
           <span class="input">${icone("celular")}<input id="cel" type="tel" inputmode="numeric" placeholder="(61) 99999-9999" /></span></label>
         <div class="grow"></div>
-        <button class="btn btn--primario" id="enviar" disabled>Enviar código por SMS</button>`,
+        <button class="btn btn--primario" id="enviar" disabled>Enviar cÃ³digo por SMS</button>`,
       montar: (el) => {
         const cel = $("#cel", el), bt = $("#enviar", el);
         $$("[data-login]", el).forEach((b) => b.addEventListener("click", () => {
           E.login = b.dataset.login;
           $$("[data-login]", el).forEach((x) => x.setAttribute("aria-checked", x === b));
-          $("#rot-cel", el).textContent = E.login === "meu" ? "Seu celular" : "Celular do contato de emergência";
+          $("#rot-cel", el).textContent = E.login === "meu" ? "Seu celular" : "Celular do contato de emergÃªncia";
           cel.focus();
         }));
         cel.addEventListener("input", () => { cel.value = mascaraCelular(cel.value); bt.disabled = !celularValido(cel.value); });
@@ -888,30 +888,30 @@ const TELAS = {
     };
   },
 
-  /* ---------- Login: código por SMS (preenche sozinho como no celular) ---------- */
+  /* ---------- Login: cÃ³digo por SMS (preenche sozinho como no celular) ---------- */
   codigo: () => ({
     html: `
       ${topo({})}
-      <h1 class="t-l">Digite o código</h1>
-      <p class="corpo-l sec">Enviamos 4 números por SMS para o celular que você escolheu.</p>
+      <h1 class="t-l">Digite o cÃ³digo</h1>
+      <p class="corpo-l sec">Enviamos 4 nÃºmeros por SMS para o celular que vocÃª escolheu.</p>
       <div class="codigo" id="codigo">
-        ${[0, 1, 2, 3].map((i) => `<input inputmode="numeric" maxlength="1" aria-label="Número ${i + 1} do código" ${i === 0 ? 'autocomplete="one-time-code"' : ""} />`).join("")}
+        ${[0, 1, 2, 3].map((i) => `<input inputmode="numeric" maxlength="1" aria-label="NÃºmero ${i + 1} do cÃ³digo" ${i === 0 ? 'autocomplete="one-time-code"' : ""} />`).join("")}
       </div>
-      <p class="corpo-m center row" style="justify-content:center" id="status"><span id="ok" style="color:var(--sucesso);opacity:0;transition:opacity .3s">${icone("check", 22)}</span><span id="status-txt" class="sec">Esperando o SMS chegar…</span></p>
-      <p class="rotulo roxo center" id="reenviar">Reenviar código em 0:30</p>
+      <p class="corpo-m center row" style="justify-content:center" id="status"><span id="ok" style="color:var(--sucesso);opacity:0;transition:opacity .3s">${icone("check", 22)}</span><span id="status-txt" class="sec">Esperando o SMS chegarâ€¦</span></p>
+      <p class="rotulo roxo center" id="reenviar">Reenviar cÃ³digo em 0:30</p>
       <div class="grow"></div>
       <button class="btn btn--primario" id="entrar" disabled>Entrar</button>`,
     montar: (el) => {
       const ins = $$("#codigo input", el);
       const entrar = () => {
-        // conta já existente: usa o contato de confiança cadastrado
-        E.contato = E.contato || { nome: "Cláudia (filha)", celular: "(61) 99123-4567" };
+        // conta jÃ¡ existente: usa o contato de confianÃ§a cadastrado
+        E.contato = E.contato || { nome: "ClÃ¡udia (filha)", celular: "(61) 99123-4567" };
         ir("descobrir", { efeito: "fade", raiz: true });
       };
       const confirmar = () => {
         $("#codigo", el).classList.add("ok");
         $("#ok", el).style.opacity = 1;
-        const st = $("#status-txt", el); st.textContent = "Código confirmado!"; st.className = ""; st.style.color = "var(--sucesso)";
+        const st = $("#status-txt", el); st.textContent = "CÃ³digo confirmado!"; st.className = ""; st.style.color = "var(--sucesso)";
         $("#reenviar", el).style.visibility = "hidden";
         $("#entrar", el).disabled = false;
         agendar(entrar, 1200);
@@ -926,7 +926,7 @@ const TELAS = {
         inp.addEventListener("keydown", (e) => { if (e.key === "Backspace" && !inp.value) ins[i - 1]?.focus(); });
       });
       $("#entrar", el).addEventListener("click", entrar);
-      // simulação do SMS chegando e preenchendo sozinho
+      // simulaÃ§Ã£o do SMS chegando e preenchendo sozinho
       agendar(() => "4729".split("").forEach((d, i) => agendar(() => {
         if (ins[i].value) return;
         ins[i].value = d; ins[i].classList.add("preenchido");
@@ -934,13 +934,13 @@ const TELAS = {
       }, i * 180)), 1800);
       // contagem para reenviar
       let s = 30;
-      const t = setInterval(() => { s--; $("#reenviar", el).textContent = s > 0 ? `Reenviar código em 0:${String(s).padStart(2, "0")}` : "Reenviar código"; if (s <= 0) clearInterval(t); }, 1000);
+      const t = setInterval(() => { s--; $("#reenviar", el).textContent = s > 0 ? `Reenviar cÃ³digo em 0:${String(s).padStart(2, "0")}` : "Reenviar cÃ³digo"; if (s <= 0) clearInterval(t); }, 1000);
       timers.push(t);
     },
   }),
 };
 
-/* ---------- Microinterações auxiliares ---------- */
+/* ---------- MicrointeraÃ§Ãµes auxiliares ---------- */
 function pulsar(botao) {
   botao.classList.remove("pulsa");
   void botao.offsetWidth;
@@ -985,8 +985,9 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft") baralhoAtual.decidir(false);
 });
 
-/* ---------- Início ---------- */
+/* ---------- InÃ­cio ---------- */
 carregarA11y();
-// Atalho para testar uma tela específica: index.html#descobrir
+// Atalho para testar uma tela especÃ­fica: index.html#descobrir
 const inicial = location.hash.slice(1);
 ir(TELAS[inicial] ? inicial : "abertura", { efeito: "fade" });
+
