@@ -1,6 +1,6 @@
-﻿/* =========================================================
-   VIVA+ Â· estilos
-   Tokens vindos do Figma (coleÃ§Ã£o "VIVA+ Cores" e estilos de texto)
+/* =========================================================
+   VIVA+ · estilos
+   Tokens vindos do Figma (coleção "VIVA+ Cores" e estilos de texto)
    ========================================================= */
 :root {
   --scale: 1;                       /* "Letras maiores" muda para 1.18 */
@@ -47,10 +47,10 @@
 
 /* Paletas seguras para daltonismo (Okabe-Ito): troca as cores que dependem de vermelho/verde/azul */
 .cb-protanopia, .cb-deuteranopia {
-  --rosa-forte: #0072B2;   /* curtir/coraÃ§Ã£o vira azul */
+  --rosa-forte: #0072B2;   /* curtir/coração vira azul */
   --sucesso: #0072B2;
   --sucesso-claro: #E0F0FA;
-  --emergencia: #D55E00;   /* emergÃªncia vira laranja-vermelhÃ£o */
+  --emergencia: #D55E00;   /* emergência vira laranja-vermelhão */
   --rosa: #E6A1C9;
 }
 .cb-tritanopia {
@@ -98,7 +98,7 @@ h1[tabindex="-1"]:focus { outline: none; }
 
 .app { position: absolute; inset: 0; }
 
-/* ---------- Tela + transiÃ§Ãµes ---------- */
+/* ---------- Tela + transições ---------- */
 .screen {
   position: absolute; inset: 0;
   display: flex; flex-direction: column; gap: 20px;
@@ -137,7 +137,7 @@ h1[tabindex="-1"]:focus { outline: none; }
 .sec { color: var(--texto-2); }
 .roxo { color: var(--roxo); }
 
-/* ---------- Topo, progresso, botÃµes redondos ---------- */
+/* ---------- Topo, progresso, botões redondos ---------- */
 .topo { display: flex; align-items: center; gap: 12px; min-height: 48px; }
 .btn-redondo {
   width: 48px; height: 48px; flex: none;
@@ -160,7 +160,7 @@ h1[tabindex="-1"]:focus { outline: none; }
   background: var(--roxo-claro); color: var(--roxo); border-radius: 24px; font-weight: 600; font-size: 1.0625rem;
 }
 
-/* ---------- BotÃµes ---------- */
+/* ---------- Botões ---------- */
 .btn {
   width: 100%; min-height: 64px; padding: 0 24px; border-radius: 32px;
   display: inline-flex; align-items: center; justify-content: center; gap: 12px;
@@ -178,7 +178,7 @@ a.btn { text-decoration: none; }
 .dica { text-align: center; color: var(--texto-2); font-size: 1rem; transition: opacity .3s; }
 .dica.oculta { opacity: 0; }
 
-/* ---------- CartÃµes e campos ---------- */
+/* ---------- Cartões e campos ---------- */
 .card {
   background: var(--cartao); border: 2px solid var(--borda); border-radius: var(--radius);
   padding: 18px 20px; display: flex; align-items: center; gap: 16px;
@@ -199,7 +199,7 @@ a.btn { text-decoration: none; }
 .input textarea { resize: none; padding: 14px 0; min-height: 88px; font-size: 1.125rem; }
 .input svg { flex: none; color: var(--texto-2); }
 
-/* Caixa de seleÃ§Ã£o / termos */
+/* Caixa de seleção / termos */
 .check {
   width: 32px; height: 32px; flex: none; border-radius: 8px; border: 2px solid var(--texto-2);
   background: var(--cartao); display: grid; place-items: center; transition: background .25s var(--ease), border-color .25s;
@@ -208,7 +208,7 @@ a.btn { text-decoration: none; }
 [aria-checked="true"] .check { background: var(--roxo); border-color: var(--roxo); }
 [aria-checked="true"] .check svg { opacity: 1; transform: scale(1); }
 
-/* Item de lista marcÃ¡vel (deficiÃªncias, comorbidades) */
+/* Item de lista marcável (deficiências, comorbidades) */
 .lista { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 2px; margin: -2px; scroll-behavior: smooth; }
 .lista::-webkit-scrollbar { width: 0; }
 .item {
@@ -220,7 +220,7 @@ a.btn { text-decoration: none; }
 .item[aria-checked="true"] { background: var(--roxo-claro); border-color: var(--roxo); }
 .grupo-titulo { color: var(--roxo); font-weight: 600; font-size: 1.5rem; margin-top: 8px; }
 
-/* CÃ­rculos de escolha (cor/raÃ§a) */
+/* Círculos de escolha (cor/raça) */
 .circulos { display: grid; grid-template-columns: repeat(3, 108px); gap: 15px; justify-content: center; }
 .circulo {
   width: 108px; height: 108px; border-radius: 50%; position: relative; padding: 6px;
@@ -235,7 +235,7 @@ a.btn { text-decoration: none; }
 }
 .circulo[aria-checked="true"] .marca { opacity: 1; transform: scale(1); }
 
-/* OpÃ§Ãµes tipo rÃ¡dio (login, Uber) */
+/* Opções tipo rádio (login, Uber) */
 .opcao {
   display: flex; align-items: center; gap: 14px; padding: 16px 18px; text-align: left; width: 100%;
   background: var(--cartao); border: 2px solid var(--borda); border-radius: var(--radius);
@@ -247,7 +247,7 @@ a.btn { text-decoration: none; }
 [aria-checked="true"] .radio { border-color: var(--roxo); }
 [aria-checked="true"] .radio::after { transform: scale(1); }
 
-/* Segmento Sim/NÃ£o */
+/* Segmento Sim/Não */
 .segmento { display: flex; gap: 12px; }
 .segmento button {
   flex: 1; min-height: 56px; border-radius: 28px; border: 2px solid var(--roxo); color: var(--roxo);
@@ -290,7 +290,7 @@ a.btn { text-decoration: none; }
 .sheet.aberto .sheet__panel { transform: none; visibility: visible; transition: transform .5s var(--ease); }
 .linha-ajuste { display: flex; align-items: center; gap: 12px; text-align: left; width: 100%; }
 
-/* ---------- Swipe (cartÃµes) ---------- */
+/* ---------- Swipe (cartões) ---------- */
 .deck { position: relative; flex: 1; min-height: 300px; }
 .deck__card {
   position: absolute; inset: 0; border-radius: 28px; overflow: hidden; background: var(--cartao);
@@ -328,7 +328,7 @@ a.btn { text-decoration: none; }
 .acao.pulsa span.bola { animation: pulsa .45s var(--ease-bounce); }
 @keyframes pulsa { 40% { transform: scale(1.18); } }
 
-/* CartÃ£o de lugar */
+/* Cartão de lugar */
 .lugar__foto { height: 64%; background: linear-gradient(135deg, var(--rosa), var(--lilas-forte)) center/cover; position: relative; }
 .lugar__foto img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .selos { position: absolute; left: 16px; top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
@@ -339,7 +339,7 @@ a.btn { text-decoration: none; }
 .lugar__cat { color: var(--roxo); font-weight: 600; font-size: .875rem; letter-spacing: .06em; }
 .lugar__nome { font-size: 1.625rem; font-weight: 600; line-height: 1.2; }
 
-/* CartÃ£o de gosto (foto inteira) */
+/* Cartão de gosto (foto inteira) */
 .gosto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .gosto::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 55%; background: linear-gradient(to bottom, rgba(43,27,61,0), rgba(43,27,61,.88)); }
 .gosto__legenda { position: absolute; left: 24px; right: 24px; bottom: 24px; color: #fff; z-index: 2; }
@@ -367,7 +367,7 @@ a.btn { text-decoration: none; }
 .camera.confirmado .scan { display: none; }
 @keyframes scan { 50% { top: 78%; } }
 
-/* ---------- CÃ³digo SMS ---------- */
+/* ---------- Código SMS ---------- */
 .codigo { display: flex; justify-content: center; gap: 12px; }
 .codigo input {
   width: 68px; height: 76px; text-align: center; font-size: 2.25rem; font-weight: 600;
